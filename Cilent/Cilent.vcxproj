@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B5421B-B140-4593-8790-C3B82647BA27}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0.19041.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0.19041.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>5.13.0_winrt_x64_msvc2017</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>5.13.0_winrt_x64_msvc2017</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <IncludePath>E:\opencv\opencv\include;E:\opencv\opencv\build\include;$(ProjectDir);$(IncludePath)</IncludePath>
+    <LibraryWPath>E:\opencv\opencv\build\x64\vc15\lib;$(WindowsSDK_MetadataPath);</LibraryWPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\opencv\opencv\install\include;F:\qt\5.14.2\msvc2017_64\include\QtMultimedia;F:\qt\5.14.2\msvc2017_64\include\QtNetwork;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>Qt5Multimediad.lib;opencv_core453d.lib;opencv_imgproc453d.lib;opencv_highgui453d.lib;opencv_imgcodecs453d.lib;opencv_features2d453d.lib;Qt5Widgetsd.lib;Qt5Sqld.lib;Qt5Networkd.lib;Qt5Cored.lib;Qt5Guid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>E:\opencv\opencv\lib\Debug;E:\opencv\opencv\install\x64\vc16\lib;F:\qt\5.14.2\msvc2017_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>None</DebugInformationFormat>
+      <Optimization>MaxSpeed</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AddFriendDlg.cpp" />
+    <ClCompile Include="ChatDlg.cpp" />
+    <ClCompile Include="CrowdDetailDlg.cpp" />
+    <ClCompile Include="ImageDlg.cpp" />
+    <ClCompile Include="MessageBoxAddFriendDlg.cpp" />
+    <ClCompile Include="MImgSend.cpp" />
+    <ClCompile Include="MItemDelegate.cpp" />
+    <ClCompile Include="MMusicTrans.cpp" />
+    <ClCompile Include="MReplyCorwdMessage.cpp" />
+    <ClCompile Include="MTcpSocket.cpp" />
+    <ClCompile Include="MTitleBar.cpp" />
+    <ClCompile Include="MyLabel.cpp" />
+    <ClCompile Include="MyReadThread.cpp" />
+    <ClCompile Include="QAddCrowd.cpp" />
+    <ClCompile Include="QAddSaying.cpp" />
+    <ClCompile Include="QCrowdChat.cpp" />
+    <ClCompile Include="QLoginDlg.cpp" />
+    <ClCompile Include="QRegistDlg.cpp" />
+    <ClCompile Include="QSayingDlg.cpp" />
+    <ClCompile Include="QtCreateCrowd.cpp" />
+    <ClCompile Include="QtFileRecv.cpp" />
+    <ClCompile Include="QtFileSend.cpp" />
+    <ClCompile Include="QtShowImg.cpp" />
+    <ClCompile Include="RecvDeleteFriendFlg.cpp" />
+    <ClCompile Include="ShowImg.cpp" />
+    <ClCompile Include="ToDeleteFriendDlg.cpp" />
+    <ClCompile Include="UserDetailDlg.cpp" />
+    <QtRcc Include="Cilent.qrc" />
+    <QtRcc Include="Resource.qrc" />
+    <QtUic Include="AddFriendDlg.ui" />
+    <QtUic Include="ChatDlg.ui" />
+    <QtUic Include="Cilent.ui" />
+    <QtMoc Include="Cilent.h" />
+    <ClCompile Include="Cilent.cpp" />
+    <ClCompile Include="main.cpp" />
+    <QtUic Include="CrowdDetailDlg.ui" />
+    <QtUic Include="ImageDlg.ui" />
+    <QtUic Include="MessageBoxAddFriendDlg.ui" />
+    <QtUic Include="MImgSend.ui" />
+    <QtUic Include="MMusicTrans.ui" />
+    <QtUic Include="MReplyCorwdMessage.ui" />
+    <QtUic Include="MTitleBar.ui" />
+    <QtUic Include="QAddCrowd.ui" />
+    <QtUic Include="QAddSaying.ui" />
+    <QtUic Include="QCrowdChat.ui" />
+    <QtUic Include="QLoginDlg.ui" />
+    <QtUic Include="QRegistDlg.ui" />
+    <QtUic Include="QSayingDlg.ui" />
+    <QtUic Include="QtCreateCrowd.ui" />
+    <QtUic Include="QtFileRecv.ui" />
+    <QtUic Include="QtFileSend.ui" />
+    <QtUic Include="QtShowImg.ui" />
+    <QtUic Include="RecvDeleteFriendFlg.ui" />
+    <QtUic Include="ToDeleteFriendDlg.ui" />
+    <QtUic Include="UserDetailDlg.ui" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="QLoginDlg.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="MTcpSocket.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="ImageDlg.h" />
+    <QtMoc Include="MImgSend.h" />
+    <QtMoc Include="QtShowImg.h" />
+    <QtMoc Include="MMusicTrans.h" />
+    <ClInclude Include="ShowImg.h" />
+    <QtMoc Include="UserDetailDlg.h" />
+    <QtMoc Include="QCrowdChat.h" />
+    <QtMoc Include="QAddCrowd.h" />
+    <QtMoc Include="QtCreateCrowd.h" />
+    <QtMoc Include="QAddSaying.h" />
+    <QtMoc Include="QSayingDlg.h" />
+    <QtMoc Include="RecvDeleteFriendFlg.h" />
+    <QtMoc Include="ToDeleteFriendDlg.h" />
+    <QtMoc Include="QtFileRecv.h" />
+    <QtMoc Include="QtFileSend.h" />
+    <QtMoc Include="AddFriendDlg.h" />
+    <QtMoc Include="ChatDlg.h" />
+    <QtMoc Include="CrowdDetailDlg.h" />
+    <ClInclude Include="head.h" />
+    <QtMoc Include="MyReadThread.h" />
+    <QtMoc Include="MessageBoxAddFriendDlg.h" />
+    <QtMoc Include="MItemDelegate.h" />
+    <QtMoc Include="MReplyCorwdMessage.h" />
+    <QtMoc Include="MTitleBar.h" />
+    <QtMoc Include="MyLabel.h" />
+    <ClInclude Include="Protocol.h" />
+    <QtMoc Include="QRegistDlg.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

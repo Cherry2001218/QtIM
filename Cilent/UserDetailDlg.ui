@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>UserDetailDlgClass</class>
+ <widget class="QDialog" name="UserDetailDlgClass">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>738</width>
+    <height>840</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>UserDetailDlg</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog#UserDetailDlgClass
+
+	{/*border-image: url(:/Cilent/QT/icon/Background_1.jpg);
+*/
+	background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0.963, y2:0.972, stop:0.242105 rgba(118, 176, 153, 255), stop:0.647368 rgba(255, 255, 255, 255));
+
+}</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="1">
+    <widget class="QLabel" name="label_4">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>50</height>
+      </size>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="MyLabel" name="label_7">
+     <property name="minimumSize">
+      <size>
+       <width>100</width>
+       <height>100</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>100</width>
+       <height>100</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">/*border-image: url(:/new/prefix1/QT/MUICon/drop.png);*/</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="label">
+     <property name="styleSheet">
+      <string notr="true">font: 75 18pt &quot;Agency FB&quot;;
+text-decoration: underline;</string>
+     </property>
+     <property name="text">
+      <string>UID</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="2">
+    <spacer name="horizontalSpacer">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="sizeType">
+      <enum>QSizePolicy::Fixed</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item row="2" column="3">
+    <widget class="MyLabel" name="UIDLabel">
+     <property name="styleSheet">
+      <string notr="true">font: 75 18pt &quot;Agency FB&quot;;
+text-decoration: underline;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="label_2">
+     <property name="styleSheet">
+      <string notr="true">font: 75 18pt &quot;Agency FB&quot;;
+text-decoration: underline;</string>
+     </property>
+     <property name="text">
+      <string>Name</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="3">
+    <widget class="MyLabel" name="UNameLabel">
+     <property name="styleSheet">
+      <string notr="true">font: 75 18pt &quot;Agency FB&quot;;
+text-decoration: underline;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="0">
+    <widget class="QLabel" name="label_3">
+     <property name="styleSheet">
+      <string notr="true">font: 75 18pt &quot;Agency FB&quot;;
+text-decoration: underline;</string>
+     </property>
+     <property name="text">
+      <string>Password</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="3">
+    <widget class="MyLabel" name="PasswordLabel">
+     <property name="styleSheet">
+      <string notr="true">font: 75 18pt &quot;Agency FB&quot;;
+text-decoration: underline;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="0">
+    <widget class="QPushButton" name="UpdateBtn">
+     <property name="text">
+      <string>更新</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="3">
+    <widget class="QPushButton" name="CancelBtn">
+     <property name="text">
+      <string>删除账号</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <customwidgets>
+  <customwidget>
+   <class>MyLabel</class>
+   <extends>QLabel</extends>
+   <header location="global">MyLabel.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="Cilent.qrc"/>
+  <include location="Resource.qrc"/>
+ </resources>
+ <connections/>
+</ui>

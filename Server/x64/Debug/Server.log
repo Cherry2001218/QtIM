@@ -1,0 +1,11 @@
+﻿  moc QtClass.h
+  moc MyReadThread.h
+  moc MySql.h
+  main.cpp
+  MyReadThread.cpp
+  MySql.cpp
+  QtClass.cpp
+  moc_QtClass.cpp
+  moc_MyReadThread.cpp
+  moc_MySql.cpp
+  Server.vcxproj -> C:\Users\abb\Desktop\周末作业\IM\Service\x64\Debug\Server.exe

@@ -1,0 +1,11 @@
+<RCC>
+  <qresource prefix="/new/prefix1">
+    <file>QT/MUICon/add.png</file>
+    <file>QT/MUICon/cutdown.png</file>
+    <file>QT/MUICon/approval.png</file>
+    <file>QT/MUICon/BottomLeft.png</file>
+    <file>QT/MUICon/doon.png</file>
+    <file>QT/MUICon/drop.png</file>
+    <file>QT/MUICon/view.png</file>
+  </qresource>
+</RCC>
